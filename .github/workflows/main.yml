@@ -1,0 +1,25 @@
+name: Conditional Workflow Demo
+run-name: Running conditional workflow
+
+on:
+  push:
+    branches:
+      - main
+      - dev
+
+jobs:
+  run-on-main:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Print message
+        run: echo "This job runs only on the main branch"
+
+  run-on-dev:
+    if: github.ref == 'refs/heads/dev'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Print message
+        run: echo "This job runs only on the dev branch"
